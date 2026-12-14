@@ -1,0 +1,17 @@
+// Cloudflare Workers with static assets (Cloudflare's recommended setup for new static sites).
+// No Worker script: Cloudflare serves ./dist directly, applies public/_headers, and uses
+// dist/404.html for unknown paths.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "pocket-agents-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "drop-trailing-slash"
+  },
+  // Production is served on the custom domain; workers.dev is kept on for preview URLs.
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": { "enabled": false }
+}

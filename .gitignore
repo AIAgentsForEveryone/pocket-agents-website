@@ -1,0 +1,19 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# local env and secrets: never commit tokens
+.env
+.env.*
+!.env.example
+.dev.vars*
+.wrangler/
+
+# logs and OS files
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db

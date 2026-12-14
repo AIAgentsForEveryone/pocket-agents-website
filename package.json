@@ -1,0 +1,27 @@
+{
+  "name": "pocket-agents-website",
+  "version": "1.0.0",
+  "description": "Marketing website for the Pocket Agents Android app",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "wrangler dev",
+    "check": "node scripts/check-dist.mjs",
+    "generate:images": "node scripts/generate-images.mjs",
+    "deploy": "astro build && wrangler deploy"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.1"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "wrangler": "^4.173.1"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  }
+}
