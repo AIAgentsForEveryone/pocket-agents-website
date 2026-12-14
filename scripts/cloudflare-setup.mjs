@@ -14,7 +14,7 @@
 //   3. SSL/TLS: Full (strict), Always Use HTTPS, HSTS (1 year, include subdomains, no preload).
 //   4. Email Routing on getpocketagents.com: MX + SPF (added by Cloudflare), DMARC,
 //      destination address FORWARD_TO (Cloudflare emails it a verification link) and rules for
-//      support@ and privacy@. pocketagentsapp.com gets "no mail" SPF and DMARC records.
+//      contact@, support@ and privacy@. pocketagentsapp.com gets "no mail" SPF and DMARC records.
 //
 // Token permissions (Profile → API Tokens → Create Custom Token), for both zones:
 //   Zone → Zone: Read · Zone → DNS: Edit · Zone → Zone Settings: Edit ·
@@ -24,7 +24,7 @@
 
 const PRIMARY = "getpocketagents.com";
 const SECONDARY = "pocketagentsapp.com";
-const ALIASES = ["support", "privacy"];
+const ALIASES = ["contact", "support", "privacy"];
 const API = "https://api.cloudflare.com/client/v4";
 
 const token = process.env.CLOUDFLARE_API_TOKEN;

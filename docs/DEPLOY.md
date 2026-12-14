@@ -126,7 +126,7 @@ Create rule → Redirect Rule**:
 2. **Destination addresses → Add destination address** → your inbox → click the verification
    email.
 3. **Routing rules → Create address**: `support` → *Send to an email* → your inbox → Save.
-   Repeat for `privacy`.
+   Repeat for `privacy` and `contact`.
 4. Cloudflare offers **Add records and enable**: accept. It adds 3 MX records
    (`route1/2/3.mx.cloudflare.net`) and SPF `v=spf1 include:_spf.mx.cloudflare.net ~all`.
 5. **DNS → Records → Add record**: TXT, name `_dmarc`, content
@@ -149,8 +149,8 @@ It checks HTTPS, www → apex, every secondary-domain URL (path + query) → pri
 legal/support pages and footer links, 404s, the security headers (and prints the `curl -I`
 output), sitemap and robots. Then:
 
-- Send a test email to `support@getpocketagents.com` and `privacy@getpocketagents.com` from a
-  different address and confirm both arrive.
+- Send a test email to `contact@`, `support@` and `privacy@getpocketagents.com` from a
+  different address and confirm all three arrive.
 - Lighthouse: Chrome → open the site → DevTools → **Lighthouse** → Mobile → Analyze, or
   https://pagespeed.web.dev/analysis?url=https://getpocketagents.com
 

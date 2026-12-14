@@ -7,6 +7,7 @@ export const SITE = {
   tagline: "Helpful AI agents that run on your Android phone.",
   description:
     "Pocket Agents runs ready-made AI agents on your Android phone: a daily meal plan, a morning briefing, LinkedIn posts and more. Bring your own AI key. Your key stays on your phone.",
+  contactEmail: "contact@getpocketagents.com",
   supportEmail: "support@getpocketagents.com",
   privacyEmail: "privacy@getpocketagents.com",
   // <!-- TODO: verify --> Effective date of the legal pages. Change it whenever they change.
