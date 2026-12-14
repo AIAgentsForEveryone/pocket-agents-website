@@ -1,0 +1,25 @@
+---
+import { SITE } from "../config";
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer-brand">Pocket Agents</p>
+      <p class="muted">By {SITE.brand}.</p>
+      <p class="muted">Android is a trademark of Google LLC. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/delete-account">Delete your data</a></li>
+        <li><a href="/support">Support</a></li>
+        <li><a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container">
+    <p class="muted small">© {year} {SITE.brand}. All rights reserved.</p>
+  </div>
+</footer>

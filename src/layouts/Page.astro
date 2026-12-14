@@ -1,0 +1,25 @@
+---
+import Base from "./Base.astro";
+import { SITE } from "../config";
+
+interface Props {
+  title: string;
+  description: string;
+  heading?: string;
+  showDate?: boolean;
+}
+const { title, description, heading = title, showDate = false } = Astro.props;
+---
+<Base title={title} description={description}>
+  <div class="narrow page-head">
+    <h1>{heading}</h1>
+    {showDate && (
+      <p class="muted">
+        Effective date: <time datetime={SITE.legalEffectiveDateISO}>{SITE.legalEffectiveDate}</time>
+      </p>
+    )}
+  </div>
+  <article class="narrow prose">
+    <slot />
+  </article>
+</Base>

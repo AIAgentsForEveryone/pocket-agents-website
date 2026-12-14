@@ -1,0 +1,183 @@
+---
+import Todo from "../components/Todo.astro";
+import Base from "../layouts/Base.astro";
+import PlayButton from "../components/PlayButton.astro";
+import { SITE, FREE_AGENTS, FAQS, AI_PROVIDERS, PLAY_STORE_URL } from "../config";
+
+const appLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: SITE.name,
+  operatingSystem: "Android 10 or later",
+  applicationCategory: "UtilitiesApplication",
+  description: SITE.description,
+  url: SITE.url,
+  downloadUrl: PLAY_STORE_URL,
+  image: new URL("/icon-512.png", SITE.url).href,
+  publisher: { "@type": "Organization", name: SITE.brand, url: SITE.url },
+  offers: [
+    { "@type": "Offer", price: "0", priceCurrency: "INR" },
+    { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  ],
+};
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+const check = `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.4-5.4 1.4 1.4-6.8 6.8z"/></svg>`;
+---
+<Base title={SITE.name} description={SITE.description} jsonLd={[appLd, faqLd]}>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">For Android</p>
+        <h1>Helpful AI agents that run on your phone.</h1>
+        <p class="lead">
+          Pick a ready-made agent, add your own AI key, and switch it on. Your meal plan, morning
+          news and daily habits arrive as simple notifications. No account, no computer, no coding.
+        </p>
+        <div class="hero-actions">
+          <PlayButton />
+          <a class="text-link" href="#how">See how it works</a>
+        </div>
+        <p class="hero-note muted">Free to download. 5 starter agents included. {SITE.androidMinVersion} or newer.</p>
+      </div>
+      <div aria-hidden="true">
+        <div class="phone">
+          <div class="phone-time">7:30</div>
+          <div class="notif">
+            <div class="notif-app">🤖 Pocket Agents · now</div>
+            <b>☀️ Your morning briefing</b>
+            <span>Pune: clear, 14° to 29°. 3 stories worth your time today…</span>
+          </div>
+          <div class="notif">
+            <div class="notif-app">🤖 Pocket Agents · 1 min ago</div>
+            <b>🍽️ Today's meals</b>
+            <span>Breakfast: matar poha · Lunch: palak dal with jeera rice…</span>
+          </div>
+          <div class="notif">
+            <div class="notif-app">🤖 Pocket Agents · 8 min ago</div>
+            <b>📚 Word of the day: lucid</b>
+            <span>Clear and easy to understand. "Her notes were short and lucid."</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="section-alt">
+    <div class="container">
+      <p class="eyebrow">How it works</p>
+      <h2 class="section-intro">Up and running in about 3 minutes</h2>
+      <ol class="steps">
+        <li>
+          <h3>Install the app</h3>
+          <p>Get Pocket Agents from Google Play. There is nothing to sign up for.</p>
+        </li>
+        <li>
+          <h3>Add your AI key</h3>
+          <p>Paste a key from {AI_PROVIDERS}. It is encrypted and stays on your phone.</p>
+        </li>
+        <li>
+          <h3>Switch on an agent</h3>
+          <p>Choose an agent, set a time, and flip the switch. Results arrive as notifications.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="agents">
+    <div class="container">
+      <p class="eyebrow">Included free</p>
+      <h2>5 starter agents</h2>
+      <p class="section-intro muted">Each one does one job well. More agents, including premium ones, are on the way.</p>
+      <ul class="cards">
+        {
+          FREE_AGENTS.map((a) => (
+            <li class="card">
+              <div class="card-icon" aria-hidden="true">{a.icon}</div>
+              <h3>{a.name}</h3>
+              <p>{a.text}</p>
+              <div class="tags">
+                <span class="tag">Free</span>
+                <span class="tag tag-plain">{a.needsKey}</span>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="privacy" class="section-alt">
+    <div class="container">
+      <p class="eyebrow">Your key, your data</p>
+      <h2 class="section-intro">Built so we never see your information</h2>
+      <ul class="points">
+        <li>
+          <Fragment set:html={check} />
+          <div>
+            <h3>Your key stays on your phone</h3>
+            <p>It is encrypted with the Android Keystore, given only to the agent that needs it, and never backed up or logged.</p>
+          </div>
+        </li>
+        <li>
+          <Fragment set:html={check} />
+          <div>
+            <h3>No account, no tracking</h3>
+            <p>There is no sign-up, no ads and no analytics inside the app. We have no server that collects your data.</p>
+          </div>
+        </li>
+        <li>
+          <Fragment set:html={check} />
+          <div>
+            <h3>You choose the AI provider</h3>
+            <p>Agents talk straight from your phone to the AI provider you picked, under your own account. We are not in the middle.</p>
+          </div>
+        </li>
+        <li>
+          <Fragment set:html={check} />
+          <div>
+            <h3>Delete everything in one tap</h3>
+            <p>Uninstall an agent to remove its data and key, or uninstall the app to remove everything.</p>
+          </div>
+        </li>
+      </ul>
+      <p class="mt-2"><a href="/privacy">Read the full Privacy Policy</a></p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="narrow faq">
+      <p class="eyebrow">FAQ</p>
+      <h2>Common questions</h2>
+      {
+        FAQS.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            {f.todo && <Todo note={f.todo} />}
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+      <p class="mt-2">More questions? See <a href="/support">Support</a>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cta">
+        <h2>Start with a free agent today</h2>
+        <p>Install Pocket Agents and get tomorrow's meal plan or morning briefing on your phone.</p>
+        <PlayButton />
+      </div>
+    </div>
+  </section>
+</Base>

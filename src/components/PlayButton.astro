@@ -1,0 +1,12 @@
+---
+import { PLAY_STORE_URL } from "../config";
+interface Props { variant?: "primary" | "light" }
+const { variant = "primary" } = Astro.props;
+---
+<!-- TODO: verify: swap for Google's official "Get it on Google Play" badge (play.google.com/intl/en_us/badges) once the listing is live. -->
+<a class:list={["play-btn", variant]} href={PLAY_STORE_URL} rel="noopener">
+  <svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true" focusable="false">
+    <path fill="currentColor" d="M2 1.2c0-.9 1-1.5 1.8-1L19 9.9c.8.5.8 1.7 0 2.2L3.8 21.8c-.8.5-1.8-.1-1.8-1z" />
+  </svg>
+  <span><small>Get it on</small> Google Play</span>
+</a>
