@@ -1,0 +1,68 @@
+---
+import Todo from "../components/Todo.astro";
+import Page from "../layouts/Page.astro";
+import { SITE, AI_PROVIDERS } from "../config";
+
+const help = [
+  {
+    q: "My agent's notification didn't arrive on time",
+    a: `Android may pause apps in the background to save battery. In Pocket Agents, open ⚙ Setup and follow the steps: allow notifications and turn off battery optimisation. On Samsung phones, also go to Settings → Battery → Background usage limits → Never sleeping apps and add Pocket Agents.`,
+  },
+  {
+    q: "It says my AI key is invalid or out of credit",
+    a: `Check the key in your provider's dashboard (${AI_PROVIDERS}). Make sure it is active and, for paid providers, that your account has credit. Then open the agent in Pocket Agents, tap Keys, and paste the key again.`,
+  },
+  {
+    q: "How do I change my key, city, diet or habits?",
+    a: "Open the agent, tap Keys, edit the value and save. Then tap Run once now to try it.",
+  },
+  {
+    q: "An agent shows a red error",
+    a: "Open the agent's Log to see the last error. Agents restart by themselves, waiting a little longer each time. If it keeps failing, email us and include the error text, but never your key.",
+  },
+  {
+    q: "I see \"Agents are paused\"",
+    a: "Android stopped the app. Tap the notification to start your agents again, then check the battery steps above so it doesn't happen again.",
+  },
+  {
+    q: "How do I delete my data?",
+    a: "See the steps on the Delete your data page. There is no account, so you can delete everything yourself.",
+  },
+];
+---
+<Page
+  title="Support"
+  heading="Get help with Pocket Agents"
+  description="Help with the Pocket Agents Android app: fixes for common problems and how to contact support by email."
+>
+  <div class="callout">
+    <p>
+      Email us at <a href={`mailto:${SITE.supportEmail}`}><strong>{SITE.supportEmail}</strong></a>.
+      We usually reply within 2 working days.
+    </p>
+    <Todo note="the reply time you can commit to." />
+    <p>
+      To help us help you, include your phone model, Android version, the agent's name and any error
+      text. <strong>Never send us your AI key.</strong>
+    </p>
+  </div>
+
+  <h2>Quick fixes</h2>
+  <div class="faq">
+    {
+      help.map((h) => (
+        <details>
+          <summary>{h.q}</summary>
+          <p>{h.a}</p>
+        </details>
+      ))
+    }
+  </div>
+
+  <h2>Privacy and data</h2>
+  <p>
+    Read the <a href="/privacy">Privacy Policy</a> or email
+    <a href={`mailto:${SITE.privacyEmail}`}>{SITE.privacyEmail}</a>. To remove your data, see
+    <a href="/delete-account">Delete your data</a>.
+  </p>
+</Page>

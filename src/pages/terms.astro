@@ -1,0 +1,124 @@
+---
+import Todo from "../components/Todo.astro";
+import Page from "../layouts/Page.astro";
+import { SITE } from "../config";
+---
+<Page
+  title="Terms of Service"
+  description="The terms for using the Pocket Agents Android app and website: your AI key, agent output, third-party agents and our responsibilities."
+  showDate
+>
+  <Todo note="these terms are a plain-English starting point, not legal advice. Have a lawyer review them, especially before you sell premium agents." />
+  <p>
+    These terms apply when you use the Pocket Agents Android app ("the app") or this website. They
+    are an agreement between you and {SITE.brand} ("we", "us"). By using the app, you agree to
+    them. If you don't agree, please don't use the app.
+  </p>
+
+  <h2>1. Who can use the app</h2>
+  <p>You must be 18 or older, and able to enter into a binding agreement where you live.</p>
+
+  <h2>2. What the app does</h2>
+  <p>
+    Pocket Agents runs small programs ("agents") on your Android phone. Some agents are made by us
+    and included in the app. You can also add agents from a file or a link. The app is free to
+    download. We may change, add or remove features and agents over time.
+  </p>
+
+  <h2>3. Your AI key and your provider</h2>
+  <ul>
+    <li>
+      Most agents need a key from an AI provider that you choose. You are responsible for getting
+      the key, keeping it safe, and following your provider's terms.
+    </li>
+    <li>
+      Your provider may charge you for use. Those charges are between you and the provider. We
+      don't control or see them, and we aren't responsible for them. Check your provider's limits
+      and pricing.
+    </li>
+    <li>You can remove or change your key in the app at any time, and revoke it at your provider.</li>
+  </ul>
+
+  <h2>4. Agent output is not advice</h2>
+  <p>
+    Agents use AI, which can be wrong, out of date or incomplete. Output is for general information
+    only. In particular:
+  </p>
+  <ul>
+    <li>Meal plans are not medical, nutrition or diet advice. Check with a professional if you have allergies or a medical condition.</li>
+    <li>News summaries may miss or misstate details. Read the original source for anything important.</li>
+    <li>Nothing an agent shows is financial, legal or professional advice.</li>
+    <li>You are responsible for anything you post, send or do based on an agent's output, including LinkedIn posts.</li>
+  </ul>
+
+  <h2>5. Agents from other people</h2>
+  <p>
+    Agents you add from a file or link are written by other people. We don't review them and aren't
+    responsible for what they do. Only add agents from people you trust.
+  </p>
+
+  <h2>6. Acceptable use</h2>
+  <p>Don't use the app or agents to:</p>
+  <ul>
+    <li>break the law or anyone else's rights;</li>
+    <li>break your AI provider's terms or usage policies;</li>
+    <li>send spam, harass people, or create misleading content;</li>
+    <li>attack, overload or get unauthorised access to any service, including ours.</li>
+  </ul>
+
+  <h2>7. Premium agents</h2>
+  <Todo note="update this section when premium agents launch (prices in INR and USD, subscription or one-time, refunds)." />
+  <p>
+    We plan to offer premium agents. When we do, they will be sold through Google Play, with the
+    price shown in your local currency before you buy. Payments, renewals and refunds will follow
+    Google Play's policies, and we will update these terms first.
+  </p>
+
+  <h2>8. Our rights</h2>
+  <p>
+    The app, its built-in agents, the Pocket Agents name and our logo belong to us. You may use the
+    app for your own personal or work use. Don't copy, resell or redistribute the app itself. The
+    source code of this website is separately available under the MIT License.
+  </p>
+
+  <h2>9. Privacy</h2>
+  <p>Our <a href="/privacy">Privacy Policy</a> explains how information is handled. In short, your data stays on your phone.</p>
+
+  <h2>10. No warranty</h2>
+  <p>
+    The app is provided "as is" and "as available". We work hard to make it reliable, but we don't
+    promise that it will always work, run on time, or be free of errors. Android may pause or stop
+    agents to save battery.
+  </p>
+
+  <h2>11. Limit of our liability</h2>
+  <p>
+    To the extent the law allows, we are not liable for indirect or consequential losses, lost
+    profits, lost data, or charges from your AI provider. Our total liability to you for any claim
+    is limited to the amount you paid us for the app in the 12 months before the claim, or ₹1,000
+    (about US$12) if that is more. Nothing in these terms limits rights you have under consumer law
+    that can't be limited.
+  </p>
+
+  <h2>12. Ending these terms</h2>
+  <p>
+    You can stop at any time by uninstalling the app. We may stop offering the app or any agent.
+    Sections 4, 10, 11 and 13 continue to apply after these terms end.
+  </p>
+
+  <h2>13. Governing law</h2>
+  <Todo note="confirm the governing law and the city for jurisdiction." />
+  <p>
+    These terms are governed by the laws of India. Courts in India have jurisdiction, but if you
+    are a consumer living elsewhere, you also keep any rights your local law gives you.
+  </p>
+
+  <h2>14. Changes</h2>
+  <p>
+    We may update these terms. We will post the new version here with a new effective date. If you
+    keep using the app after a change, the new terms apply.
+  </p>
+
+  <h2>15. Contact</h2>
+  <p>Questions about these terms: <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>.</p>
+</Page>

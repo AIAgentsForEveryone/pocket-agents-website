@@ -1,0 +1,62 @@
+---
+import Todo from "../components/Todo.astro";
+import Page from "../layouts/Page.astro";
+import { SITE } from "../config";
+---
+<Page
+  title="Delete your data"
+  heading="Delete your Pocket Agents data"
+  description="How to delete your data from the Pocket Agents Android app. There is no account; everything is stored on your phone and you can delete it yourself."
+>
+  <div class="callout">
+    <strong>Pocket Agents has no user account.</strong> You never sign up or log in, and we don't
+    keep any of your data on a server. Everything the app stores is on your phone, so you can delete
+    it yourself at any time using the steps below.
+  </div>
+
+  <h2>Delete one agent and its data</h2>
+  <ol>
+    <li>Open <strong>Pocket Agents</strong>.</li>
+    <li>Tap the agent you want to remove.</li>
+    <li>Tap <strong>Uninstall</strong> and confirm.</li>
+  </ol>
+  <p>This deletes that agent's settings, keys, saved data and log.</p>
+
+  <h2>Delete all your data</h2>
+  <p>Choose either option:</p>
+  <ul>
+    <li>
+      <strong>Uninstall the app.</strong> Long-press the Pocket Agents icon and tap
+      <strong>Uninstall</strong>, or uninstall it from Google Play.
+    </li>
+    <li>
+      <strong>Keep the app but clear everything.</strong> Open your phone's
+      <strong>Settings → Apps → Pocket Agents → Storage → Clear data</strong> (on some phones,
+      <strong>Clear storage</strong>).
+    </li>
+  </ul>
+  <p>Either way, all agents, keys, settings and logs are deleted from your phone straight away.</p>
+
+  <h2>Data held by your AI provider</h2>
+  <p>
+    Agents send requests from your phone to the AI provider you chose, under your account with that
+    provider. To delete that data or stop future use:
+  </p>
+  <ul>
+    <li>revoke or delete your AI key in your provider's dashboard, and</li>
+    <li>use your provider's own tools or support to delete your request history.</li>
+  </ul>
+  <p>We can't do this for you because we have no access to your provider account.</p>
+
+  <h2>Emails you sent us</h2>
+  <p>
+    The only information we may hold about you is an email you sent to support. To have it deleted,
+    email <a href={`mailto:${SITE.privacyEmail}?subject=Delete%20my%20data`}>{SITE.privacyEmail}</a>
+    from the same address with the subject "Delete my data". We delete it within 30 days and confirm
+    by email.
+  </p>
+  <Todo note="Google Play needs this URL in Play Console → App content → Data deletion. Re-check this page if you ever add accounts or a server." />
+
+  <h2>What we keep</h2>
+  <p>Nothing. We have no copy of your agents, keys, settings or results.</p>
+</Page>
