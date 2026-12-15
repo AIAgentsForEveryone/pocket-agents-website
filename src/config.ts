@@ -6,13 +6,16 @@ export const SITE = {
   url: "https://getpocketagents.com",
   tagline: "Helpful AI agents that run on your Android phone.",
   description:
-    "Pocket Agents runs ready-made AI agents on your Android phone: a daily meal plan, a morning briefing, LinkedIn posts and more. Bring your own AI key. Your key stays on your phone.",
+    "Pocket Agents runs ready-made AI agents on your Android phone: a daily meal plan, a morning briefing, social media posts and more. Bring your own AI key. Your key stays on your phone.",
   contactEmail: "contact@getpocketagents.com",
-  supportEmail: "support@getpocketagents.com",
-  privacyEmail: "privacy@getpocketagents.com",
+  // One mailbox handles support, privacy and everything else.
+  supportEmail: "contact@getpocketagents.com",
+  privacyEmail: "contact@getpocketagents.com",
+  // Must match the developer name on the Google Play listing.
+  developer: "Abhinav Maheshwari",
   // <!-- TODO: verify --> Effective date of the legal pages. Change it whenever they change.
-  legalEffectiveDate: "14 December 2026",
-  legalEffectiveDateISO: "2026-12-14",
+  legalEffectiveDate: "15 December 2026",
+  legalEffectiveDateISO: "2026-12-15",
   androidMinVersion: "Android 10",
 };
 
@@ -29,7 +32,6 @@ export const CF_ANALYTICS_TOKEN: string = import.meta.env.PUBLIC_CF_WEB_ANALYTIC
 
 export type Agent = { icon: string; name: string; text: string; needsKey: string };
 
-// <!-- TODO: verify --> The brief says all 5 are free; the app catalog marks 3 as premium.
 export const FREE_AGENTS: Agent[] = [
   {
     icon: "🍽️",
@@ -45,8 +47,8 @@ export const FREE_AGENTS: Agent[] = [
   },
   {
     icon: "✍️",
-    name: "LinkedIn Post Writer",
-    text: "Type a topic or a rough draft. Get a ready-to-paste LinkedIn post, then share it straight from the notification.",
+    name: "Post Writer",
+    text: "Type a topic or a rough draft. Get a ready-to-paste professional post, then share it straight from the notification.",
     needsKey: "Needs an AI key",
   },
   {
@@ -70,8 +72,7 @@ export type Faq = { q: string; a: string; todo?: string };
 export const FAQS: Faq[] = [
   {
     q: "Is Pocket Agents free?",
-    a: "Yes. The app and the 5 starter agents are free to download and use. Premium agents will come later, with prices shown in INR and USD before you pay.",
-    todo: "The app catalog (feature/prebuilt-agents) currently marks Word of the Day, LinkedIn Post Writer and Habit Check-in as premium. Make the catalog and this answer agree.",
+    a: "Yes. The app and all 5 built-in agents are free to download and use, with no ads and no in-app purchases. The only cost is your own AI provider, if you go past its free allowance.",
   },
   {
     q: "What is an AI key, and why do I need one?",
