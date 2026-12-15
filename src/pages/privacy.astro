@@ -10,15 +10,15 @@ import { SITE, AI_PROVIDERS } from "../config";
 >
   <div class="callout">
     <strong>The short version:</strong> Pocket Agents has no account, no ads and no tracking. Your AI
-    key and your agents' data are stored only on your phone. We do not run a server that receives
-    them, and we never sell data.
+    key and your agents' data are stored only on your phone. We never receive them, and we never
+    sell data. The only thing that reaches us is a report you choose to send about an AI result.
   </div>
 
   <h2>1. Who we are</h2>
-  <Todo note="Google Play requires the privacy policy to name the developer exactly as shown on the store listing. If you publish from a personal developer account, that is your legal name, which conflicts with 'no personal name on the site'. Options: publish from an organisation account under 'AI Agents For Everyone', or name the developer here." />
   <p>
     This policy covers the Pocket Agents Android app ("the app") and this website,
-    getpocketagents.com. Both are published by {SITE.brand} ("we", "us"). You can reach us at{" "}
+    getpocketagents.com. Both are published by {SITE.developer}, trading as {SITE.brand} ("we",
+    "us"), the developer named on the Google Play listing. You can reach us at{" "}
     <a href={`mailto:${SITE.privacyEmail}`}>{SITE.privacyEmail}</a>.
   </p>
 
@@ -32,10 +32,11 @@ import { SITE, AI_PROVIDERS } from "../config";
     </li>
     <li>
       <strong>Agent settings</strong> you type in, such as your diet and foods to avoid (Meal
-      Planner), your city and interests (Morning Briefing), your habits (Habit Check-in) or a post
-      topic (LinkedIn Post Writer).
+      Planner), your city and news region (Morning Briefing), your habits (Habit Check-in), a post
+      topic (Post Writer) or your level and topics (Word of the Day).
     </li>
-    <li><strong>Agent data and logs</strong>, such as streaks, recent results and error messages. You can view, share or clear the log yourself.</li>
+    <li><strong>Agent data and logs</strong>, such as streaks, words already used, recent results and error messages. You can view, share or clear the log yourself.</li>
+    <li><strong>The last 5 results of each agent</strong>, so you can pick one if you want to report it (see section 4). They are deleted when you uninstall the agent.</li>
   </ul>
   <p>
     We do not receive any of this. The app has no account, no sign-in, no advertising and no
@@ -48,7 +49,7 @@ import { SITE, AI_PROVIDERS } from "../config";
     Most agents use an AI provider that <em>you</em> choose, such as {AI_PROVIDERS}. When an agent
     runs, your phone sends a request directly to that provider, using your key. The request contains
     what the agent needs to do its job, for example your meal preferences, the news headlines to
-    summarise, your habit check-in or the topic of your post.
+    choose from, your habit check-in or the topic of your post.
   </p>
   <ul>
     <li>The request goes from your phone to the provider. It does not pass through us.</li>
@@ -73,14 +74,24 @@ import { SITE, AI_PROVIDERS } from "../config";
           <td>Your key and the agent's request (see section 3)</td>
         </tr>
         <tr>
-          <td>Open-Meteo</td>
+          <td>Your phone's own Android location service (Geocoder)</td>
           <td>Morning Briefing, if you enter a city</td>
-          <td>The city name only, to get the weather</td>
+          <td>The city name, to look up its map position. Handled by your phone's maker or Google under their own policies</td>
         </tr>
         <tr>
-          <td>Google News (public RSS feeds)</td>
+          <td>MET Norway (api.met.no)</td>
+          <td>Morning Briefing, if you enter a city</td>
+          <td>The city's approximate map position, rounded to about 1 km, to get the weather. Never your phone's GPS location</td>
+        </tr>
+        <tr>
+          <td>News publishers' public RSS feeds (The Hindu, The Indian Express, BBC News), or https feeds you add</td>
           <td>Morning Briefing</td>
-          <td>A request for headlines in the topics you chose</td>
+          <td>A normal request for the latest headlines</td>
+        </tr>
+        <tr>
+          <td>Our report service (Cloudflare Workers), which emails us through Zoho Mail</td>
+          <td>Only when you tap <strong>Report AI content</strong> and send a report</td>
+          <td>What you put in the report (see below)</td>
         </tr>
         <tr>
           <td>GitHub</td>
@@ -105,7 +116,19 @@ import { SITE, AI_PROVIDERS } from "../config";
     does not send these services anything else about you. Agents you add yourself from a file or a
     link connect to the services their authors wrote them for; see section 7.
   </p>
-  <Todo note="if you add premium agents, payments, a backend or crash reporting, update this table and the Play Data safety form before release." />
+  <h3>Reporting AI content</h3>
+  <p>
+    Every agent has a <strong>Report AI content</strong> button, so you can tell us about an
+    offensive, harmful or wrong AI result. A report is sent only when you tap Send, and contains:
+    the agent's name, the reason you picked, the result you chose to report (up to 4,000
+    characters), any comment you add, and the app version. It does not contain your AI key, your
+    agent settings or any account or device identifier. Our report service on Cloudflare checks the
+    report and emails it to {SITE.contactEmail} through Zoho Mail; the service itself stores
+    nothing. If the service can't be reached, the app offers to open your email app instead, and the
+    report is then an email from you. We use reports only to improve the built-in agents and keep
+    them safe, and we keep them like other emails (section 6).
+  </p>
+  <Todo note="if you add payments, accounts or crash reporting, update this table and the Play Data safety form before release." />
 
   <h2>5. App permissions</h2>
   <div class="table-wrap">
@@ -123,7 +146,7 @@ import { SITE, AI_PROVIDERS } from "../config";
   </div>
   <p>
     The app does not access your contacts, messages, photos, files, location, microphone, camera or
-    other apps.
+    other apps. Morning Briefing uses only the city name you type, never your phone's location.
   </p>
 
   <h2>6. This website</h2>
@@ -137,23 +160,23 @@ import { SITE, AI_PROVIDERS } from "../config";
       deliver pages and block attacks.
     </li>
     <li>
-      If you email us, we keep your email and our replies so we can help you. We delete them on
-      request, and otherwise when they are no longer needed.
-      <Todo note="choose a retention period for support emails, e.g. 24 months." />
+      If you email us or send a report, we keep it (and our replies) so we can help you and improve
+      the agents. We delete it on request, and otherwise within 24 months.
     </li>
   </ul>
 
   <h2>7. Agents from other people</h2>
   <p>
-    You can add agents from a file or a link. Those agents are written by their authors, not by us,
-    and we do not review them. They may connect to other services and send data there. Only add
+    The Google Play version of the app only offers our own catalog of agents. Versions downloaded
+    from our GitHub page can also add agents from a file or a link. Those agents are written by
+    their authors, not by us, and we do not review them. They may connect to other services and send data there. Only add
     agents from people you trust, and give each agent only the keys it needs.
   </p>
 
   <h2>8. We don't sell your data</h2>
   <p>
     We do not sell, rent or share personal information, and we do not use it for advertising. We
-    can't: we don't collect it in the first place.
+    collect almost none: only the emails and reports you choose to send us.
   </p>
 
   <h2>9. Security</h2>
@@ -171,14 +194,14 @@ import { SITE, AI_PROVIDERS } from "../config";
   </p>
 
   <h2>11. Your rights</h2>
-  <Todo note="have this section reviewed for India's DPDP Act 2023 and Rules, and the EU/UK GDPR, before you start collecting any data (for example, for premium purchases)." />
+  <Todo note="have this section reviewed for India's DPDP Act 2023 and Rules, and the EU/UK GDPR, before you start collecting any more data (for example, purchases)." />
   <p>
     Depending on where you live, for example under India's Digital Personal Data Protection Act,
     2023 or the EU and UK GDPR, you may have the right to access, correct or delete personal data
     about you, and to complain to a data protection authority. Because the app keeps your data on
     your phone, you can see and delete it yourself at any time; see{" "}
     <a href="/delete-account">how to delete your data</a>. For anything we hold, such as emails you
-    sent us, write to <a href={`mailto:${SITE.privacyEmail}`}>{SITE.privacyEmail}</a> and we will
+    or reports you sent us, write to <a href={`mailto:${SITE.privacyEmail}`}>{SITE.privacyEmail}</a> and we will
     reply within 30 days.
   </p>
 
@@ -191,8 +214,8 @@ import { SITE, AI_PROVIDERS } from "../config";
 
   <h2>13. Contact</h2>
   <p>
-    Privacy questions or requests: <a href={`mailto:${SITE.privacyEmail}`}>{SITE.privacyEmail}</a>.<br />
-    Help with the app: <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>.<br />
-    Everything else: <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
+    Privacy questions, requests, help with the app and everything else:{" "}
+    <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.<br />
+    Developer: {SITE.developer} ({SITE.brand}).
   </p>
 </Page>
