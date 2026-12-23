@@ -45,27 +45,36 @@ header.writeUInt32LE(ico32.length, 14); // image size
 header.writeUInt32LE(22, 18); // image offset
 await writeFile(new URL("favicon.ico", OUT), Buffer.concat([header, ico32]));
 
-// Open Graph image, 1200x630.
+// Open Graph image, 1200x630: the app's own colours and its real Home screen.
+const F = "Roboto, DM Sans, Fira Sans, DejaVu Sans, sans-serif";
 const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0F766E"/><stop offset="1" stop-color="#134E4A"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <circle cx="1060" cy="90" r="260" fill="#5EEAD4" opacity="0.08"/>
-  <circle cx="1120" cy="600" r="200" fill="#5EEAD4" opacity="0.06"/>
-  <g transform="translate(80 80)">
-    <rect width="96" height="96" rx="22" fill="#FFFFFF"/>
-    <g transform="translate(14.4 14.4) scale(2.8)"><path fill="${TEAL}" d="${ROBOT}"/></g>
+  <rect width="1200" height="630" fill="#FAF8FF"/>
+  <rect x="790" y="40" width="370" height="550" rx="48" fill="#DAE2FF"/>
+  <g transform="translate(72 72)">
+    <rect width="72" height="72" rx="18" fill="${TEAL}"/>
+    <g transform="translate(10.8 10.8) scale(2.1)"><path fill="#fff" d="${ROBOT}"/></g>
   </g>
-  <text x="200" y="146" font-family="DM Sans, Fira Sans, DejaVu Sans, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">Pocket Agents</text>
-  <text x="80" y="300" font-family="DM Sans, Fira Sans, DejaVu Sans, sans-serif" font-size="68" font-weight="700" fill="#FFFFFF">Helpful AI agents that</text>
-  <text x="80" y="384" font-family="DM Sans, Fira Sans, DejaVu Sans, sans-serif" font-size="68" font-weight="700" fill="#FFFFFF">run on your phone.</text>
-  <text x="80" y="470" font-family="DM Sans, Fira Sans, DejaVu Sans, sans-serif" font-size="32" fill="#CCFBF1">Meal plans, morning briefings, LinkedIn posts and more.</text>
-  <text x="80" y="520" font-family="DM Sans, Fira Sans, DejaVu Sans, sans-serif" font-size="32" fill="#CCFBF1">Your AI key stays on your phone.</text>
-  <text x="80" y="585" font-family="DM Sans, Fira Sans, DejaVu Sans, sans-serif" font-size="26" fill="#99F6E4">getpocketagents.com · Free on Android</text>
+  <text x="164" y="122" font-family="${F}" font-size="38" font-weight="700" fill="#1A1B21">Pocket Agents</text>
+  <text x="72" y="262" font-family="${F}" font-size="62" font-weight="700" fill="#1A1B21">Everyday helpers that</text>
+  <text x="72" y="338" font-family="${F}" font-size="62" font-weight="700" fill="#1A1B21">live on your phone.</text>
+  <text x="72" y="420" font-family="${F}" font-size="30" fill="#45464F">38 free agents for reminders, money, documents,</text>
+  <text x="72" y="462" font-family="${F}" font-size="30" fill="#45464F">family and travel. Most work without an AI key.</text>
+  <rect x="72" y="514" width="360" height="56" rx="28" fill="#495D92"/>
+  <text x="252" y="551" text-anchor="middle" font-family="${F}" font-size="24" font-weight="600" fill="#FFFFFF">getpocketagents.com</text>
 </svg>`;
-await writeFile(new URL("og-image.png", OUT), await sharp(Buffer.from(og)).png({ compressionLevel: 9, palette: true, quality: 90 }).toBuffer());
+const shot = await sharp(new URL("../public/screens/home.webp", import.meta.url).pathname).resize(300, 533).toBuffer();
+const mask = Buffer.from(`<svg width="300" height="533"><rect width="300" height="533" rx="26" fill="#fff"/></svg>`);
+const rounded = await sharp(shot).composite([{ input: mask, blend: "dest-in" }]).png().toBuffer();
+const frame = Buffer.from(`<svg width="320" height="553"><rect width="320" height="553" rx="36" fill="#1B1C22"/></svg>`);
+await writeFile(
+  new URL("og-image.png", OUT),
+  await sharp(Buffer.from(og))
+    .composite([
+      { input: frame, left: 815, top: 38 },
+      { input: rounded, left: 825, top: 48 },
+    ])
+    .png({ compressionLevel: 9, palette: true, quality: 90 })
+    .toBuffer(),
+);
 
 console.log("Images written to public/");

@@ -26,17 +26,24 @@ import { SITE, AI_PROVIDERS } from "../config";
   <p>Everything you put into the app stays on your device:</p>
   <ul>
     <li>
-      <strong>Your AI key and any other keys</strong> an agent asks for. Keys are encrypted with the
-      Android Keystore, given only to the agent they belong to, never written to logs, and excluded
-      from Android backups.
+      <strong>Your AI key</strong>, added once in Settings → AI connection and shared by the agents
+      that can use AI, and any key you add to a single agent. Keys are encrypted with the Android
+      Keystore, never written to logs, and excluded from Android backups.
     </li>
     <li>
-      <strong>Agent settings</strong> you type in, such as your diet and foods to avoid (Meal
-      Planner), your city and news region (Morning Briefing), your habits (Habit Check-in), a post
-      topic (Post Writer) or your level and topics (Word of the Day).
+      <strong>What you put into agents</strong>, such as reminders, tasks, expenses, bills,
+      subscriptions, EMIs, warranties, shopping lists, medicine times, baby and pet routines,
+      birthdays, habits, notes, your diet and foods to avoid, and your city for the weather.
     </li>
-    <li><strong>Agent data and logs</strong>, such as streaks, words already used, recent results and error messages. You can view, share or clear the log yourself.</li>
-    <li><strong>The last 5 results of each agent</strong>, so you can pick one if you want to report it (see section 4). They are deleted when you uninstall the agent.</li>
+    <li>
+      <strong>Things you choose to add</strong>: voice recordings, scans, and copies of the photos,
+      screenshots, documents and tickets you pick, plus the text read from them on your phone.
+    </li>
+    <li><strong>A parking spot</strong> you save in Parking Locator: one location, read only when you tap Save.</li>
+    <li>
+      <strong>Results, history and logs</strong>, such as plans, summaries, streaks and error
+      messages. Clear all results in Settings, or an agent's data by uninstalling that agent.
+    </li>
   </ul>
   <p>
     We do not receive any of this. The app has no account, no sign-in, no advertising and no
@@ -48,8 +55,20 @@ import { SITE, AI_PROVIDERS } from "../config";
   <p>
     Most agents use an AI provider that <em>you</em> choose, such as {AI_PROVIDERS}. When an agent
     runs, your phone sends a request directly to that provider, using your key. The request contains
-    what the agent needs to do its job, for example your meal preferences, the news headlines to
-    choose from, your habit check-in or the topic of your post.
+    only what that agent needs for the task you asked for, for example:
+  </p>
+  <ul>
+    <li>the text you type, such as a message to rewrite, a question, or your meal preferences;</li>
+    <li>
+      the text read from a document, bill, statement, ticket or screenshot you picked. Card, account
+      and ID numbers (long numbers) are hidden before it is sent;
+    </li>
+    <li>a voice recording, only when you ask Voice Notes or Meeting Assistant for a transcript;</li>
+    <li>the one photo you pick, made smaller first, when you ask Visual Intelligence about it.</li>
+  </ul>
+  <p>
+    Agents marked "No AI key" never use an AI provider. Agents marked "AI optional" work without
+    one, and use your provider only when you have added a key.
   </p>
   <ul>
     <li>The request goes from your phone to the provider. It does not pass through us.</li>
@@ -74,6 +93,21 @@ import { SITE, AI_PROVIDERS } from "../config";
           <td>Your key and the agent's request (see section 3)</td>
         </tr>
         <tr>
+          <td>Wikipedia, and web pages you link</td>
+          <td>Research Assistant, when you ask a question or paste a link</td>
+          <td>Your search words, or a normal request for the page you linked</td>
+        </tr>
+        <tr>
+          <td>Google Play services on your phone (document scanner, text and QR code reading)</td>
+          <td>When you tap Scan, Scan QR or read text from a picture or PDF</td>
+          <td>Nothing about you. Scanning and reading happen on your phone</td>
+        </tr>
+        <tr>
+          <td>Your Maps, Calendar, share and file apps</td>
+          <td>Only when you tap Open in Maps, Add to calendar, Share or Open</td>
+          <td>What you chose to open or share, handed to the app you pick</td>
+        </tr>
+        <tr>
           <td>Your phone's own Android location service (Geocoder)</td>
           <td>Morning Briefing, if you enter a city</td>
           <td>The city name, to look up its map position. Handled by your phone's maker or Google under their own policies</td>
@@ -94,12 +128,12 @@ import { SITE, AI_PROVIDERS } from "../config";
           <td>What you put in the report (see below)</td>
         </tr>
         <tr>
-          <td>GitHub</td>
-          <td>When you open the agent catalog or install or update an agent</td>
+          <td>GitHub (GitHub version of the app only)</td>
+          <td>When you open the online catalog or install or update an agent</td>
           <td>A normal download request</td>
         </tr>
         <tr>
-          <td>Python Package Index (pypi.org)</td>
+          <td>Python Package Index (pypi.org) (GitHub version only)</td>
           <td>When an agent needs a code package</td>
           <td>A normal download request</td>
         </tr>
@@ -131,22 +165,32 @@ import { SITE, AI_PROVIDERS } from "../config";
   <Todo note="if you add payments, accounts or crash reporting, update this table and the Play Data safety form before release." />
 
   <h2>5. App permissions</h2>
+  <p>
+    The permissions marked "only when you tap" are asked for the first time you press a button that
+    needs them, with a short explanation first, and are never used in the background.
+  </p>
   <div class="table-wrap">
     <table>
       <thead><tr><th scope="col">Permission</th><th scope="col">Why</th></tr></thead>
       <tbody>
-        <tr><td>Internet, network state</td><td>Download agents and let agents reach their services</td></tr>
-        <tr><td>Notifications</td><td>Show your agents' results and alerts</td></tr>
-        <tr><td>Foreground service</td><td>Keep frequently running agents going, with a visible notification</td></tr>
-        <tr><td>Run at startup</td><td>Restart your agents after the phone restarts, if you allow it</td></tr>
-        <tr><td>Wake lock (optional setting)</td><td>Keep frequent agents running while the screen is off</td></tr>
-        <tr><td>Vibrate</td><td>Let agents vibrate the phone for alerts</td></tr>
+        <tr><td>Internet, network state</td><td>Let agents reach their services, such as your AI provider or the weather</td></tr>
+        <tr><td>Notifications</td><td>Show reminders and results, with buttons like Done, Snooze and Taken</td></tr>
+        <tr><td>Run at startup</td><td>Bring your reminders back after the phone restarts</td></tr>
+        <tr><td>Vibrate</td><td>Let reminders vibrate the phone</td></tr>
+        <tr><td>Microphone (only when you tap)</td><td>Record a voice note or a meeting in Voice Notes or Meeting Assistant</td></tr>
+        <tr><td>Location while using the app (only when you tap)</td><td>Save where you parked in Parking Locator. Read once, kept on your phone, never sent to us or anyone else</td></tr>
+        <tr><td>Read calendar (only when you tap)</td><td>Show your next 7 days and free time in Calendar Assistant. Events stay on your phone</td></tr>
+        <tr><td>Wake lock</td><td>Let a reminder or agent finish its work while the screen is off</td></tr>
+        <tr><td>Foreground service (GitHub version only)</td><td>Keep always-on agents running. The Google Play version doesn't have it</td></tr>
       </tbody>
     </table>
   </div>
   <p>
-    The app does not access your contacts, messages, photos, files, location, microphone, camera or
-    other apps. Morning Briefing uses only the city name you type, never your phone's location.
+    The app doesn't use the camera permission: scanning and QR codes use Google's own scanner
+    screens. Photos and files reach an agent only through Android's picker, one choice at a time.
+    Agents that tidy files or photos show you every change first and delete or move nothing until you
+    confirm. The app does not access your contacts, messages, call log or other apps, and never
+    reads your location in the background.
   </p>
 
   <h2>6. This website</h2>
