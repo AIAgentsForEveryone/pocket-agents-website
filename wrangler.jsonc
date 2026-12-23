@@ -13,5 +13,8 @@
   // Production is served on the custom domain; workers.dev is kept on for preview URLs.
   "workers_dev": true,
   "preview_urls": true,
+  // Required by `wrangler preview`, which Workers Builds runs for branches and pull requests.
+  // Empty: previews use the same settings as production.
+  "previews": {},
   "observability": { "enabled": false }
 }
