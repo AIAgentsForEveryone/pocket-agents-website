@@ -6,15 +6,15 @@ import { SITE, AI_PROVIDERS } from "../config";
 const help = [
   {
     q: "My agent's notification didn't arrive on time",
-    a: `Android may pause apps in the background to save battery. In Pocket Agents, open ⚙ Setup and follow the steps: allow notifications and turn off battery optimisation. On Samsung phones, also go to Settings → Battery → Background usage limits → Never sleeping apps and add Pocket Agents.`,
+    a: `Android may pause apps in the background to save battery. In Pocket Agents, open Settings → Permissions & battery and follow the steps: allow notifications and turn off battery limits. On Samsung phones, also go to Settings → Battery → Background usage limits → Never sleeping apps and add Pocket Agents.`,
   },
   {
     q: "It says my AI key is invalid or out of credit",
-    a: `Check the key in your provider's dashboard (${AI_PROVIDERS}). Make sure it is active and, for paid providers, that your account has credit. Then open the agent in Pocket Agents, tap Keys, and paste the key again.`,
+    a: `Check the key in your provider's dashboard (${AI_PROVIDERS}). Make sure it is active and, for paid providers, that your account has credit. Then open Settings → AI connection in Pocket Agents and paste the key again.`,
   },
   {
-    q: "How do I change my key, city, diet or habits?",
-    a: "Open the agent, tap Keys, edit the value and save. Then tap Run once now to try it.",
+    q: "How do I change an agent's settings, like my medicine times, budget or city?",
+    a: "Open the agent and tap the ⚙ settings icon at the top right, change what you need and save. Then tap Run once now to try it. Your AI key is in Settings → AI connection.",
   },
   {
     q: "An agent shows a red error",
@@ -23,6 +23,10 @@ const help = [
   {
     q: "I see \"Agents are paused\"",
     a: "Android stopped the app. Tap the notification to start your agents again, then check the battery steps above so it doesn't happen again.",
+  },
+  {
+    q: "An agent asks for the microphone, location or calendar",
+    a: "Only Voice Notes and Meeting Assistant use the microphone, only Parking Locator uses your location (once, when you tap Save), and only Calendar Assistant reads your calendar. If you said no earlier, allow it in Android Settings → Apps → Pocket Agents → Permissions.",
   },
   {
     q: "How do I delete my data?",
